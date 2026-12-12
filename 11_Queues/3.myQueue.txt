@@ -1,0 +1,51 @@
+
+
+class myQueue {
+
+  public:
+    vector<int>v;
+    int i;
+    int j;
+    int size;
+    int cap;
+    myQueue(int n) {
+        v.resize(n);
+        i=0;
+        j=0;
+        size=0;
+        cap=n;
+    }
+
+    bool isEmpty() {
+        return size==0;
+    }
+
+    bool isFull() {
+        return size==cap;
+    }
+
+    void enqueue(int x) {
+        if(size!=cap) {
+          v[j]=x;
+          j++;
+          size++;
+        }
+    }
+
+    void dequeue() {
+        if(size!=0){
+            i++;
+            size--;
+        }
+    }
+
+    int getFront() {
+        if(size!=0) return v[i];
+        else return -1;
+    }
+
+    int getRear() {
+        if(size!=0) return v[j-1];
+        else return -1;
+    }
+};
